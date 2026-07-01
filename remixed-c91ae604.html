@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اكتشف منتجك المثالي</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Amiri:wght@400;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --black: #0d0b08;
+  --deep: #1a1507;
+  --gold: #c9971f;
+  --gold2: #e8c04a;
+  --cream: #f5edd8;
+  --muted: #a89060;
+  --card: #161209;
+  --border: rgba(201,151,31,0.2);
+}
+
+body {
+  background: var(--black);
+  font-family: 'Tajawal', sans-serif;
+  color: var(--cream);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 680px;
+}
+
+/* HEADER */
+.header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 5px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.title {
+  font-family: 'Amiri', serif;
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--cream);
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+
+.title span { color: var(--gold2); }
+
+.subtitle {
+  font-size: 15px;
+  color: var(--muted);
+  font-weight: 300;
+}
+
+/* PROGRESS */
+.progress-bar {
+  background: rgba(201,151,31,0.1);
+  border-radius: 99px;
+  height: 3px;
+  margin-bottom: 40px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold2));
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+
+.step-label {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+/* QUESTION CARD */
+.question-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 36px 32px;
+  margin-bottom: 20px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.question-text {
+  font-family: 'Amiri', serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.question-sub {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 28px;
+  font-weight: 300;
+}
+
+/* OPTIONS */
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option {
+  background: rgba(201,151,31,0.04);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: right;
+}
+
+.option:hover {
+  background: rgba(201,151,31,0.1);
+  border-color: var(--gold);
+}
+
+.option.selected {
+  background: rgba(201,151,31,0.15);
+  border-color: var(--gold2);
+}
+
+.option-icon {
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.option-label {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--cream);
+  flex: 1;
+}
+
+.option-sub {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 300;
+  margin-top: 3px;
+}
+
+/* BUTTONS */
+.btn-next {
+  width: 100%;
+  padding: 18px;
+  background: linear-gradient(135deg, var(--gold2), var(--gold));
+  color: #1a1507;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  margin-top: 10px;
+  display: none;
+}
+
+.btn-next:hover { opacity: 0.9; }
+.btn-next.visible { display: block; }
+
+.btn-back {
+  width: 100%;
+  padding: 14px;
+  background: transparent;
+  color: var(--muted);
+  font-family: 'Tajawal', sans-serif;
+  font-size: 15px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: all 0.2s;
+}
+
+.btn-back:hover { color: var(--cream); border-color: var(--gold); }
+
+/* RESULT */
+.result-card {
+  background: var(--card);
+  border: 1px solid rgba(201,151,31,0.35);
+  border-radius: 12px;
+  padding: 40px 32px;
+  animation: fadeIn 0.4s ease;
+  display: none;
+}
+
+.result-card.show { display: block; }
+
+.result-header {
+  text-align: center;
+  margin-bottom: 32px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.result-icon { font-size: 52px; margin-bottom: 14px; }
+
+.result-tag {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.result-name {
+  font-family: 'Amiri', serif;
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+.result-why {
+  font-size: 15px;
+  color: var(--muted);
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.result-benefits {
+  margin-bottom: 28px;
+}
+
+.result-benefits h3 {
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.benefit-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(201,151,31,0.08);
+  font-size: 15px;
+  color: var(--cream);
+  line-height: 1.5;
+}
+
+.benefit-item::before {
+  content: '◆';
+  color: var(--gold);
+  font-size: 8px;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.also-consider {
+  background: rgba(201,151,31,0.05);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 28px;
+}
+
+.also-consider h3 {
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.also-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.also-tag {
+  background: rgba(201,151,31,0.1);
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  padding: 6px 14px;
+  font-size: 13px;
+  color: var(--gold2);
+}
+
+.cta-box {
+  background: linear-gradient(135deg, rgba(201,151,31,0.12), rgba(201,151,31,0.05));
+  border: 1px solid rgba(201,151,31,0.3);
+  border-radius: 10px;
+  padding: 24px;
+  text-align: center;
+}
+
+.cta-label {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.cta-phone {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--gold2);
+  direction: ltr;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+}
+
+.cta-btn {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--gold2), var(--gold));
+  color: #1a1507;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 14px 40px;
+  border-radius: 6px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-restart {
+  width: 100%;
+  padding: 14px;
+  background: transparent;
+  color: var(--muted);
+  font-family: 'Tajawal', sans-serif;
+  font-size: 15px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 14px;
+  transition: all 0.2s;
+}
+
+.btn-restart:hover { color: var(--cream); border-color: var(--gold); }
+
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <div class="eyebrow">دليل اختيار المنتج</div>
+    <h1 class="title">اكتشف <span>منتجك</span> المثالي</h1>
+    <p class="subtitle">أجب على 3 أسئلة بسيطة وهنوصيلك بأفضل منتج ليك</p>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz">
+    <div class="step-label" id="step-label">السؤال 1 من 3</div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress" style="width:33%"></div>
+    </div>
+
+    <div class="question-card" id="question-card">
+      <div class="question-text" id="q-text"></div>
+      <div class="question-sub" id="q-sub"></div>
+      <div class="options" id="options-list"></div>
+    </div>
+
+    <button class="btn-next" id="btn-next" onclick="nextStep()">التالي ←</button>
+    <button class="btn-back" id="btn-back" onclick="prevStep()" style="display:none">→ رجوع</button>
+  </div>
+
+  <!-- RESULT -->
+  <div class="result-card" id="result-card">
+    <div class="result-header">
+      <div class="result-icon" id="r-icon"></div>
+      <div class="result-tag">المنتج الأنسب ليك</div>
+      <div class="result-name" id="r-name"></div>
+      <div class="result-why" id="r-why"></div>
+    </div>
+    <div class="result-benefits">
+      <h3>الفوائد الرئيسية</h3>
+      <div id="r-benefits"></div>
+    </div>
+    <div class="also-consider" id="also-section">
+      <h3>ممكن يناسبك كمان</h3>
+      <div class="also-tags" id="r-also"></div>
+    </div>
+    <div class="cta-box">
+      <div class="cta-label">للطلب والاستفسار على واتساب</div>
+      <div class="cta-phone">01044110244</div>
+      <a class="cta-btn" href="https://wa.me/201044110244" target="_blank">تواصل الآن 💬</a>
+    </div>
+    <button class="btn-restart" onclick="restart()">↺ ابدأ من جديد</button>
+  </div>
+
+</div>
+
+<script>
+const questions = [
+  {
+    text: "ما هدفك الأساسي؟",
+    sub: "اختر الهدف الأقرب لاحتياجك",
+    options: [
+      { icon: "💪", label: "تقوية المناعة والصحة العامة", sub: "وقاية ونشاط يومي" },
+      { icon: "❤️", label: "تعزيز الطاقة والحيوية الجنسية", sub: "للرجال والمرأة" },
+      { icon: "🧠", label: "تحسين التركيز والذاكرة", sub: "للطلاب والعمل" },
+      { icon: "🌿", label: "علاج مشكلة صحية محددة", sub: "تنفس، هضم، مفاصل..." },
+    ]
+  },
+  {
+    text: "كيف حالتك الصحية العامة؟",
+    sub: "سيساعدنا في اختيار التركيز المناسب",
+    options: [
+      { icon: "😊", label: "بخير وعايز أحافظ عليها", sub: "وقاية وصيانة" },
+      { icon: "😴", label: "تعبان وعندي إرهاق مزمن", sub: "محتاج تقوية" },
+      { icon: "🤧", label: "عندي مشاكل تنفسية أو حساسية", sub: "ربو، جيوب، حلق" },
+      { icon: "🏥", label: "عندي حالة صحية بحتاج تحسينها", sub: "سكر، ضغط، مفاصل..." },
+    ]
+  },
+  {
+    text: "ما الفئة العمرية الأقرب ليك؟",
+    sub: "لاختيار الجرعة والنوع المناسب",
+    options: [
+      { icon: "🎓", label: "١٨ - ٣٠ سنة", sub: "طاقة وتركيز" },
+      { icon: "👔", label: "٣٠ - ٤٥ سنة", sub: "حيوية وإنتاجية" },
+      { icon: "🌟", label: "٤٥ - ٦٠ سنة", sub: "حماية وتجديد" },
+      { icon: "👴", label: "٦٠+ سنة", sub: "صيانة ومناعة" },
+    ]
+  }
+];
+
+const results = {
+  "0-0": { icon:"🛡️", name:"البروبليز + حبوب اللقاح", why:"مزيج مثالي لتقوية المناعة والوقاية من الأمراض يومياً مع زيادة الطاقة العامة.", benefits:["أقوى مضاد حيوي طبيعي معروف","يرفع الهيموجلوبين ويقاوم فقر الدم","يحمي الخلايا من الأمراض المزمنة","طاقة مستدامة طوال اليوم"], also:["عسل البرسيم","غذاء الملكات"] },
+  "0-1": { icon:"🌼", name:"حبوب اللقاح + عسل البرسيم", why:"ثنائي ممتاز للوقاية والمحافظة على الصحة والحيوية اليومية.", benefits:["غذاء كامل يحتوي على 22 عنصراً أساسياً","ينظم الجهاز العصبي ويحسن المزاج","يعزز الطاقة بشكل طبيعي ومستمر","يحمي المناعة من التراجع"], also:["البروبليز","عسل الموالح"] },
+  "0-2": { icon:"🌿", name:"عسل الأعشاب الجبلي + البروبليز", why:"من أقوى المجموعات العلاجية للتعب المزمن واستعادة الحيوية.", benefits:["ينشط الجهاز المناعي بشكل كامل","يعالج الإرهاق المزمن والوهن","يقوي المفاصل والعضلات","يحسن جودة النوم والراحة"], also:["عسل حبة البركة","الجينسينج"] },
+  "0-3": { icon:"🤧", name:"عسل حبة البركة + عسل الموالح", why:"المزيج الأمثل لعلاج مشاكل الجهاز التنفسي والحساسية المزمنة.", benefits:["يعالج الحساسية والربو بشكل فعّال","يفتح مجرى التنفس ويخفف الاحتقان","غني بمضادات الأكسدة الطبيعية","يقلل الالتهابات في الجهاز التنفسي"], also:["البروبليز","عسل الأعشاب الجبلي"] },
+  "1-0": { icon:"👑", name:"عسل السدر الكشميري + طلع النخيل", why:"الثنائي الذهبي للطاقة الجنسية والحيوية لمن هم في أفضل حالاتهم.", benefits:["يرفع مستوى التستوستيرون الطبيعي","يعزز الخصوبة عند الرجل والمرأة","يقوي القلب ويحسن الدورة الدموية","منشط طبيعي قوي بدون آثار جانبية"], also:["غذاء الملكات","الجينسينج"] },
+  "1-1": { icon:"⚡", name:"الجينسينج + عسل السدر المصري", why:"لمن يعاني من إرهاق ويريد استعادة حيويته وطاقته بشكل شامل.", benefits:["ينشط الغدد الجنسية والهرمونات","يقاوم الإرهاق ويعيد الطاقة سريعاً","يحسن المزاج ويقلل الإجهاد النفسي","يعالج ضعف الانتصاب تدريجياً"], also:["طلع النخيل","عسل السدر الكشميري"] },
+  "1-2": { icon:"🌿", name:"عسل حبة البركة + الجينسينج", why:"مزيج علاجي شامل يعالج المشاكل التنفسية ويعزز الحيوية العامة.", benefits:["يعالج الحساسية والربو المزمن","يحسن التنفس ويفتح الجيوب الأنفية","يعزز المناعة لمواجهة الالتهابات","طاقة ونشاط ملحوظ"], also:["البروبليز","عسل الأعشاب الجبلي"] },
+  "1-3": { icon:"🏥", name:"عسل حبة البركة + البروبليز", why:"مجموعة علاجية قوية لمن عنده حالات صحية محددة تحتاج دعماً طبيعياً.", benefits:["مضاد قوي للالتهابات المزمنة","يدعم علاج السكر وضغط الدم","يقوي المناعة ضد الأمراض المزمنة","يسرع تعافي الجسم من الأمراض"], also:["عسل الأعشاب الجبلي","غذاء الملكات"] },
+  "2-0": { icon:"🧠", name:"حبوب اللقاح + الجينسينج", why:"الثنائي المثالي للشباب الباحث عن تركيز أعلى وإنتاجية أفضل.", benefits:["يحسن الذاكرة والتركيز بشكل ملحوظ","يرفع مستوى الطاقة الذهنية والجسدية","يقاوم الإجهاد الدراسي والضغط النفسي","يغذي خلايا المخ بالعناصر الأساسية"], also:["عسل الموالح","غذاء الملكات"] },
+  "2-1": { icon:"⚡", name:"الجينسينج + غذاء الملكات", why:"مزيج احترافي لمن يريد أداءً أعلى في العمل وحياة أكثر إنتاجية.", benefits:["يعزز التركيز والذاكرة لساعات طويلة","يقاوم الإجهاد ويحسن المزاج","يرفع مستوى الطاقة بشكل مستدام","يدعم صحة الجهاز العصبي"], also:["حبوب اللقاح","عسل الموالح"] },
+  "2-2": { icon:"✨", name:"غذاء الملكات + عسل السدر", why:"مزيج الحيوية والتجديد المثالي لمن يريد الحفاظ على نشاطه وصحته.", benefits:["يعالج التعب المزمن ويجدد الخلايا","يحارب الشيخوخة المبكرة","يقوي الذاكرة ويحسن التركيز","يعزز الحيوية الجنسية والعامة"], also:["الجينسينج","طلع النخيل"] },
+  "2-3": { icon:"🌟", name:"غذاء الملكات + البروبليز", why:"المزيج الذهبي لكبار السن لتقوية المناعة وحماية الجسم والعقل.", benefits:["يطيل العمر ويحارب الشيخوخة","يحمي من الزهايمر وأمراض الذاكرة","يقوي المناعة ضد الأمراض المزمنة","يحسن جودة الحياة اليومية"], also:["عسل السدر الكشميري","عسل الأعشاب الجبلي"] },
+};
+
+let step = 0;
+let answers = [];
+let selected = null;
+
+function render() {
+  const q = questions[step];
+  document.getElementById('q-text').textContent = q.text;
+  document.getElementById('q-sub').textContent = q.sub;
+  document.getElementById('step-label').textContent = `السؤال ${step + 1} من ${questions.length}`;
+  document.getElementById('progress').style.width = `${((step + 1) / questions.length) * 100}%`;
+  document.getElementById('btn-back').style.display = step > 0 ? 'block' : 'none';
+
+  const list = document.getElementById('options-list');
+  list.innerHTML = '';
+  selected = null;
+  document.getElementById('btn-next').classList.remove('visible');
+
+  q.options.forEach((opt, i) => {
+    const div = document.createElement('div');
+    div.className = 'option';
+    div.innerHTML = `<div class="option-icon">${opt.icon}</div><div><div class="option-label">${opt.label}</div><div class="option-sub">${opt.sub}</div></div>`;
+    div.onclick = () => {
+      document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+      div.classList.add('selected');
+      selected = i;
+      document.getElementById('btn-next').classList.add('visible');
+    };
+    list.appendChild(div);
+  });
+}
+
+function nextStep() {
+  if (selected === null) return;
+  answers[step] = selected;
+  if (step < questions.length - 1) {
+    step++;
+    render();
+  } else {
+    showResult();
+  }
+}
+
+function prevStep() {
+  if (step > 0) { step--; render(); }
+}
+
+function showResult() {
+  const key = `${answers[0]}-${answers[2] !== undefined ? answers[2] : answers[1]}`;
+  // fallback key
+  const r = results[key] || results[`${answers[0]}-0`];
+
+  document.getElementById('quiz').classList.add('hidden');
+  const card = document.getElementById('result-card');
+  card.classList.add('show');
+
+  document.getElementById('r-icon').textContent = r.icon;
+  document.getElementById('r-name').textContent = r.name;
+  document.getElementById('r-why').textContent = r.why;
+
+  const bDiv = document.getElementById('r-benefits');
+  bDiv.innerHTML = r.benefits.map(b => `<div class="benefit-item">${b}</div>`).join('');
+
+  const aDiv = document.getElementById('r-also');
+  aDiv.innerHTML = r.also.map(a => `<span class="also-tag">${a}</span>`).join('');
+}
+
+function restart() {
+  step = 0; answers = []; selected = null;
+  document.getElementById('result-card').classList.remove('show');
+  document.getElementById('quiz').classList.remove('hidden');
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
